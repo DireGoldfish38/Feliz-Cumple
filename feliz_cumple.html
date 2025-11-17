@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>¡Feliz cumpleaños, Damariz!</title>
+
+  <!-- Fuente bonita -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#0b1226;
+      --bg2:#2b2f6b;
+      --accent:#ff6b9d;
+      --light:#ffffff;
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg,var(--bg1) 0%, var(--bg2) 100%);
+      overflow:hidden;
+      color:var(--light);
+    }
+
+    .wrap{
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      box-sizing:border-box;
+      position:relative;
+    }
+
+    .card{
+      background: rgba(255,255,255,0.08);
+      border-radius:22px;
+      padding:36px 24px;
+      width:min(900px,95%);
+      text-align:center;
+      backdrop-filter: blur(7px);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 12px 38px rgba(0,0,0,0.55);
+      animation: pop .8s ease;
+    }
+
+    @keyframes pop {
+      0%{ transform:scale(.85); opacity:0; }
+      100%{ transform:scale(1); opacity:1; }
+    }
+
+    h1{
+      margin:0 0 10px 0;
+      font-size: clamp(32px, 6vw, 60px);
+      font-family: 'Pacifico', cursive;
+      color: var(--accent);
+      text-shadow: 0 6px 20px rgba(255,107,157,0.4);
+      animation: glow 2.2s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from{ text-shadow:0 0 12px rgba(255,107,157,0.25); }
+      to{ text-shadow:0 0 34px rgba(255,107,157,0.55); }
+    }
+
+    p.lead{
+      font-size:17px;
+      margin-bottom:20px;
+      opacity:0.92;
+      line-height:1.6;
+    }
+
+    .highlight{
+      font-weight:600;
+      color:#ffd166;
+    }
+
+    button.primary{
+      background: linear-gradient(90deg,#ff9bcc,#ff6b9d);
+      border:none;
+      padding:12px 22px;
+      font-size:16px;
+      border-radius:14px;
+      cursor:pointer;
+      font-weight:700;
+      transition: transform .14s ease, box-shadow .14s ease;
+      box-shadow:0 8px 30px rgba(255,107,157,0.22);
+      color:white;
+    }
+    button.primary:active{
+      transform:translateY(2px);
+    }
+
+    .balloons{
+      display:flex;
+      gap:18px;
+      justify-content:center;
+      margin:26px 0;
+    }
+    .balloon{
+      width:64px;height:90px;
+      border-radius:50% 50% 45% 45%;
+      position:relative;
+      animation: float 4.2s ease-in-out infinite;
+    }
+    .balloon:nth-child(1){ background:#ff6b6b; animation-duration:4.8s; }
+    .balloon:nth-child(2){ background:#ffd166; animation-duration:4.5s; }
+    .balloon:nth-child(3){ background:#6bcBFF; animation-duration:5s; }
+    .balloon::after{
+      content:'';
+      position:absolute;
+      left:50%;transform:translateX(-50%);
+      bottom:-20px;
+      width:2px;height:26px;
+      background:#222;
+      border-radius:2px;
+    }
+    @keyframes float{
+      0%,100%{ transform:translateY(0); }
+      50%{ transform:translateY(-22px); }
+    }
+
+    canvas#confetti{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:40;
+    }
+
+    /* ⭐ Estrellas flotando */
+    .star{
+      position:fixed;
+      width:4px;height:4px;
+      background:white;
+      border-radius:50%;
+      opacity:.7;
+      animation: twinkle 3s infinite ease-in-out alternate;
+    }
+    @keyframes twinkle{
+      from{ opacity:.1; transform:scale(.6); }
+      to{ opacity:.9; transform:scale(1.4); }
+    }
+
+    @media (max-width:600px){
+      .balloon{ width:54px;height:76px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="confetti"></canvas>
+
+  <!-- Estrellitas generadas -->
+  <script>
+    for(let i=0;i<90;i++){
+      let s=document.createElement('div');
+      s.className="star";
+      s.style.left=Math.random()*100+"vw";
+      s.style.top=Math.random()*100+"vh";
+      s.style.animationDelay=Math.random()*3+"s";
+      document.body.appendChild(s);
+    }
+  </script>
+
+  <div class="wrap">
+    <div class="card">
+      <h1>¡Feliz cumpleaños, Damariz! 🎂</h1>
+
+<p class="lead">
+  Hoy celebramos a una persona <span class="highlight">única y maravillosa</span> 🤍<br><br>
+  Ojalá este año te traiga <span class="highlight">más risas, planes inolvidables y todo lo que tu corazón sueña</span>.  
+  Gracias por ser esa vibra bonita ✨<br><br>
+  ¡Feliz cumple, Damariz! 🎉💖  
+  Te mereces lo mejor del mundo… y no lo digo porque sea tu día, sino porque es la verdad 😌✨
+</p>
+
+
+
+      <div class="balloons">
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+      </div>
+
+      <button class="primary" id="boomBtn">¡Celebrar! 🎊</button>
+    </div>
+  </div>
+
+  <script>
+    const canvas=document.getElementById('confetti');
+    const ctx=canvas.getContext('2d');
+    let W=canvas.width=innerWidth;
+    let H=canvas.height=innerHeight;
+    addEventListener('resize',()=>{W=canvas.width=innerWidth; H=canvas.height=innerHeight;});
+
+    const create=(x,y,n=120)=>{
+      let c=['#ff6b9d','#ffd166','#6bcBFF','#8AC6A6','#c39cff','#ff9bb3'];
+      let a=[];
+      for(let i=0;i<n;i++){
+        a.push({
+          x,y,
+          vx:(Math.random()-.5)*10,
+          vy:Math.random()*-9-1,
+          r:Math.random()*7+4,
+          color:c[(Math.random()*c.length)|0],
+          rot:Math.random()*360,
+          vr:(Math.random()-.5)*10,
+          life:70+Math.random()*50
+        });
+      }
+      return a;
+    }
+    let p=[];
+    const loop=()=>{
+      ctx.clearRect(0,0,W,H);
+      for(let i=p.length-1;i>=0;i--){
+        let o=p[i];
+        o.vy+=.28;
+        o.x+=o.vx; o.y+=o.vy;
+        o.rot+=o.vr; o.life--;
+        ctx.save();
+        ctx.translate(o.x,o.y);
+        ctx.rotate(o.rot*Math.PI/180);
+        ctx.fillStyle=o.color;
+        ctx.fillRect(-o.r/2,-o.r/2,o.r,o.r*0.65);
+        ctx.restore();
+        if(o.y>H+40||o.life<=0)p.splice(i,1);
+      }
+      requestAnimationFrame(loop);
+    };
+    loop();
+
+    boomBtn.onclick=(e)=>{
+      let x=innerWidth/2, y=innerHeight/3;
+      p=p.concat(create(x,y,150));
+    };
+
+    window.onload=()=>{
+      setTimeout(()=>{ p=p.concat(create(innerWidth/2,innerHeight/3,170)); },500);
+    };
+  </script>
+
+</body>
+</html>
